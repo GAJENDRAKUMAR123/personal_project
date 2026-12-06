@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>URL Shortener</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="container">
+        <header>
+            <h1>Shorten Your Link</h1>
+            <p class="subtitle">Paste a long URL to generate a 7-character short link and track clicks.</p>
+        <p style="margin-top: 0.6rem;"><a href="/admin.html" style="color: #2563eb; font-size: 0.9rem; font-weight: 600; text-decoration: none;">Open Master Management &rarr;</a></p>
+
+        </header>
+
+        <form id="shorten-form" class="card">
+            <label for="original-url">Destination URL</label>
+            <div class="input-group">
+                <input
+                    type="url"
+                    id="original-url"
+                    placeholder="https://example.com/very/long/path"
+                    required
+                >
+                <button type="submit" id="submit-btn">Shorten</button>
+            </div>
+            <p id="error-msg" class="error hidden"></p>
+        </form>
+
+        <section id="result-card" class="card hidden">
+            <h2>Your Short Link</h2>
+            <div class="short-url-box">
+                <a id="short-url-link" href="#" target="_blank" rel="noopener noreferrer"></a>
+                <button type="button" id="copy-btn" class="secondary-btn">Copy</button>
+            </div>
+
+            <div class="stats-row">
+                <div>
+                    <span class="stat-label">Total Clicks</span>
+                    <strong id="click-count" class="stat-value">0</strong>
+                </div>
+                <button type="button" id="refresh-stats-btn" class="secondary-btn">Refresh Clicks</button>
+            </div>
+        </section>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>

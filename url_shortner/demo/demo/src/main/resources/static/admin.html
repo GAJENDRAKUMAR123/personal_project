@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Master Management — URL Shortener</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .container { max-width: 960px; }
+        .top-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; }
+        .summary-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; margin-bottom: 1.25rem; }
+        .summary-card { background: #fff; padding: 1.25rem; border-radius: 10px; box-shadow: 0 4px 12px rgba(0,0,0,0.06); }
+        .toolbar { display: flex; gap: 0.75rem; margin-bottom: 1rem; }
+        .toolbar input { flex: 1; padding: 0.65rem 0.9rem; border: 1px solid #d1d5db; border-radius: 6px; font-size: 0.95rem; }
+        table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+        th, td { text-align: left; padding: 0.75rem; border-bottom: 1px solid #e5e7eb; }
+        th { background: #f9fafb; font-weight: 600; color: #374151; }
+        .dest-cell { max-width: 340px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .actions { display: flex; gap: 0.4rem; }
+        .btn-sm { padding: 0.4rem 0.7rem; font-size: 0.8rem; }
+        .danger-btn { background-color: #dc2626; color: #fff; }
+        .danger-btn:hover { background-color: #b91c1c; }
+        .nav-link { color: #2563eb; text-decoration: none; font-weight: 600; }
+        .nav-link:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+    <main class="container">
+        <div class="top-bar">
+
+            <div>
+                <h1>Master Management</h1>
+                <p class="subtitle">Manage all shortened URLs, monitor clicks, and purge stale links from DB & Redis.</p>
+            </div>
+                        <div style="display: flex; gap: 1rem; align-items: center;">
+    <a href="/" class="nav-link">&larr; Back to Shortener</a>
+    <a href="/logout" class="nav-link" style="color: #dc2626;">Logout</a>
+</div>
+        </div>
+        
+
+        <div class="summary-grid">
+            <div class="summary-card">
+                <span class="stat-label">Total Short Links</span>
+                <strong id="total-links" class="stat-value">0</strong>
+            </div>
+            <div class="summary-card">
+                <span class="stat-label">Total Redirect Clicks</span>
+                <strong id="total-clicks" class="stat-value">0</strong>
+            </div>
+        </div>
+
+        <section class="card">
+            <div class="toolbar">
+                <input type="text" id="search-input" placeholder="Filter by short code or destination URL...">
+                <button type="button" id="refresh-btn" class="secondary-btn">Refresh</button>
+            </div>
+
+            <div style="overflow-x: auto;">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Short Link</th>
+                            <th>Destination URL</th>
+                            <th>Clicks</th>
+                            <th>Created</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="urls-table-body">
+                        <tr><td colspan="5">Loading...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <script src="admin.js"></script>
+</body>
+</html>

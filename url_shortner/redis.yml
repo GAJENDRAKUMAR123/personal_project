@@ -1,0 +1,8 @@
+
+services:
+
+  urlshortener-redis:
+    container_name: urlshortener-redis
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
