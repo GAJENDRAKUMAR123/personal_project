@@ -37,7 +37,6 @@ URL-SHORTNER/
 |-- Dockerfile
 |-- docker-compose.yml
 |-- redis.yml
-|-- old-docker-compose.yml
 `-- demo/demo/
     |-- pom.xml
     |-- nginx.conf
